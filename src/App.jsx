@@ -123,10 +123,10 @@ function App() {
           transition={{ delay: 0.4, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="footer-text">
-            A digital archive of Ladakh's landscape, culture and music.
+            Just an AI Project...
           </p>
           <p className="footer-credit">
-            Photography © Original Artist · Music composed for this archive
+            Bablade Legend © Bablade Studios · 
           </p>
         </motion.footer>
       </main>
