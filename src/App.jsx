@@ -7,83 +7,64 @@ const heroImg = '/pexels-simarphotos-32909865.jpg';
 
 function App() {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoaded(true), 100);
     return () => clearTimeout(timer);
   }, []);
 
-  const parallaxOffset = scrollY * 0.3;
-
   return (
     <div className="app">
-      <motion.div
-        className="background-layer"
-        initial={{ opacity: 0, scale: 1.1 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.5, ease: 'easeOut' }}
-        style={{ transform: `translateY(${parallaxOffset}px)` }}
-      >
+      <div className="background-layer">
         <img
           src={heroImg}
           alt="Ladakh Himalayan mountains landscape"
           className="background-image"
         />
         <div className="overlay-gradient" />
-        <div className="overlay-dark" />
-      </motion.div>
+      </div>
 
       <main className="main-content">
         <motion.header
           className="hero-section"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 1, ease: 'easeOut' }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.div
             className="hero-badge"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 0.6, type: 'spring', stiffness: 100 }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="badge-dot" aria-hidden="true" />
-            <span>Digital Archive</span>
+            <span>Ladakh Archive</span>
           </motion.div>
 
           <motion.h1
             className="main-title"
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8, ease: 'easeOut' }}
+            transition={{ delay: 0.15, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            THE SOUL OF LADAKH
+            Echoes of the High Himalaya
           </motion.h1>
 
           <motion.p
             className="subtitle"
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.8, ease: 'easeOut' }}
+            transition={{ delay: 0.2, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            Where the mountains touch the sky.
+            Two compositions born from wind, stone, and centuries of chant
           </motion.p>
         </motion.header>
 
         <motion.section
           className="intro-section"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ delay: 0.8, duration: 0.8, ease: 'easeOut' }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ delay: 0.25, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="intro-content">
             <motion.p className="intro-paragraph">
@@ -103,20 +84,20 @@ function App() {
 
         <motion.section
           className="music-section"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ delay: 1, duration: 0.8, ease: 'easeOut' }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ delay: 0.3, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.div
             className="section-header"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
+            transition={{ delay: 0.1, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <h2 className="section-title">Musical Journeys</h2>
             <p className="section-subtitle">
-              Two compositions inspired by the roof of the world
+              Two compositions recorded in Ladakh, 2024
             </p>
           </motion.div>
 
@@ -139,22 +120,16 @@ function App() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 1.2, duration: 0.8 }}
+          transition={{ delay: 0.4, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="footer-text">
-            A digital celebration of Ladakh's landscape, culture and music.
+            A digital archive of Ladakh's landscape, culture and music.
           </p>
           <p className="footer-credit">
-            Photography &copy; Original Artist &middot; Music composed for this archive
+            Photography © Original Artist · Music composed for this archive
           </p>
         </motion.footer>
       </main>
-
-      <div className="scroll-indicator" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M12 5v14M19 12l-7 7-7-7" />
-        </svg>
-      </div>
     </div>
   );
 }

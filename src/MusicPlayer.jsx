@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, animate } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 function MusicPlayer({ src, title, description }) {
   const audioRef = useRef(null);
@@ -13,7 +13,6 @@ function MusicPlayer({ src, title, description }) {
   const [isHoveringVolume, setIsHoveringVolume] = useState(false);
   const [isDraggingProgress, setIsDraggingProgress] = useState(false);
   const [isDraggingVolume, setIsDraggingVolume] = useState(false);
-  const progressAnimationRef = useRef(null);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -111,40 +110,50 @@ function MusicPlayer({ src, title, description }) {
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
   const volumePercent = volume * 100;
 
+  // Prayer flag colors: blue, white, red, green, yellow
+  const prayerFlagColors = ['#4a90d9', '#fafafa', '#d94a4a', '#4ad96a', '#d9d94a'];
+
   return (
     <motion.div
       className="music-player"
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="player-info">
         <motion.div
           className="track-title"
-          initial={{ opacity: 0, x: -20 }}
+          initial={{ opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
+          transition={{ delay: 0.1, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
+          {isPlaying && (
+            <span className="prayer-flag-mark" aria-hidden="true">
+              {prayerFlagColors.map((color, i) => (
+                <span key={i} className="prayer-flag-dot" style={{ backgroundColor: color }} />
+              ))}
+            </span>
+          )}
           {title}
         </motion.div>
         <motion.div
           className="track-description"
-          initial={{ opacity: 0, x: -20 }}
+          initial={{ opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
+          transition={{ delay: 0.15, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
           {description}
         </motion.div>
       </div>
 
       <div className="player-controls">
-        <motion.button
+        <button
           className={`play-button ${isPlaying ? 'playing' : ''}`}
           onClick={togglePlay}
           aria-label={isPlaying ? 'Pause' : 'Play'}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          style={{ '--play-state': isPlaying ? 'pause' : 'play' }}
+          onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.97)'; }}
+          onMouseUp={(e) => { e.currentTarget.style.transform = ''; }}
+          onMouseLeave={(e) => { e.currentTarget.style.transform = ''; }}
         >
           <svg className="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M8 5v14l11-7z" />
@@ -152,7 +161,7 @@ function MusicPlayer({ src, title, description }) {
           <svg className="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
           </svg>
-        </motion.button>
+        </button>
 
         <div className="time-display">
           <span className="current-time">{formatTime(currentTime)}</span>
@@ -166,30 +175,23 @@ function MusicPlayer({ src, title, description }) {
           onClick={handleProgressClick}
           onMouseDown={handleProgressMouseDown}
           onMouseUp={handleProgressMouseUp}
-          onMouseLeave={handleProgressMouseUp}
+          onMouseLeave={() => { handleProgressMouseUp(); setIsHoveringProgress(false); }}
           onMouseMove={handleProgressMouseMove}
           onMouseEnter={() => setIsHoveringProgress(true)}
-          onMouseLeave={() => setIsHoveringProgress(false)}
           role="slider"
           aria-label="Playback progress"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(progressPercent)}
           tabIndex={0}
+          data-dragging={isDraggingProgress}
         >
           <div className="progress-track">
-            <motion.div
+            <div
               className="progress-fill"
               style={{ width: `${progressPercent}%` }}
-              animate={{ width: `${progressPercent}%` }}
-              transition={{ duration: 0.1, ease: 'linear' }}
             />
-            <motion.div
-              className="progress-handle"
-              initial={{ scale: 0 }}
-              animate={{ scale: isHoveringProgress || isDraggingProgress || isPlaying ? 1 : 0 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-            />
+            <div className="progress-handle" />
           </div>
           <div className="progress-hover-preview" style={{ left: `${progressPercent}%` }}>
             {formatTime(currentTime)}
@@ -206,6 +208,7 @@ function MusicPlayer({ src, title, description }) {
               }
             }}
             aria-label="Toggle mute"
+            data-muted={false}
           >
             <svg className="volume-icon volume-high" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
@@ -220,10 +223,9 @@ function MusicPlayer({ src, title, description }) {
             className={`volume-slider ${isHoveringVolume || isDraggingVolume || volume > 0 ? 'visible' : ''}`}
             ref={volumeRef}
             onMouseEnter={() => setIsHoveringVolume(true)}
-            onMouseLeave={() => setIsHoveringVolume(false)}
+            onMouseLeave={() => { handleVolumeMouseUp(); setIsHoveringVolume(false); }}
             onMouseDown={handleVolumeMouseDown}
             onMouseUp={handleVolumeMouseUp}
-            onMouseLeave={handleVolumeMouseUp}
             onMouseMove={handleVolumeMouseMove}
             role="slider"
             aria-label="Volume"
@@ -231,15 +233,11 @@ function MusicPlayer({ src, title, description }) {
             aria-valuemax={100}
             aria-valuenow={Math.round(volumePercent)}
             tabIndex={0}
+            data-dragging={isDraggingVolume}
           >
             <div className="volume-track">
               <div className="volume-fill" style={{ height: `${volumePercent}%` }} />
-              <motion.div
-                className="volume-handle"
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: isHoveringVolume || isDraggingVolume ? 1 : 0, x: isHoveringVolume || isDraggingVolume ? 0 : 10 }}
-                transition={{ duration: 0.2 }}
-              />
+              <div className="volume-handle" />
             </div>
           </div>
         </div>

@@ -39,7 +39,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid #d4a843;
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -57,10 +57,10 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #d4a843, #b89238);
+  background: var(--gold);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #e8c56d, #d4a843);
+  background: var(--gold-light);
 }
