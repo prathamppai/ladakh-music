@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import heroImg from './assets/hero.png';
 import MusicPlayer from './MusicPlayer';
 import './App.css';
+
+const heroImg = '/pexels-simarphotos-32909865.jpg';
 
 function App() {
   const [isLoaded, setIsLoaded] = useState(false);
